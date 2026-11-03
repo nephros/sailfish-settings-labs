@@ -30,6 +30,7 @@ BuildArch:  noarch
 Requires: %{name} = %{version}-%{release}
 Requires: %{name}-gestures
 Requires: %{name}-peekfilter
+Requires: %{name}-wayland-compositor
 
 %description all
 This package is here to include all Settings Labs
@@ -51,6 +52,14 @@ BuildArch:  noarch
 Requires: %{name} = %{version}
 
 %description peekfilter
+%{summary}.
+
+%package wayland-compositor
+Summary: Wayland compositor Lab Components
+BuildArch:  noarch
+Requires: %{name} = %{version}
+
+%description wayland-compositor
 %{summary}.
 
 %prep
@@ -95,5 +104,10 @@ Requires: %{name} = %{version}
 # currenltly unused icons:
 %exclude %{_datadir}/themes/sailfish-default/silica/z*/icons/icon-m-peekfilter-lock.png
 %exclude %{_datadir}/themes/sailfish-default/silica/z*/icons/icon-m-peekfilter-unlock.png
+
+%files wayland-compositor
+%{_datadir}/jolla-settings/entries/labs-wayland-compositor.json
+%dir %{_datadir}/%{name}/wayland-compositor
+%{_datadir}/%{name}/wayland-compositor/main.qml
 
 # Add/remove subpackages below to ease merging

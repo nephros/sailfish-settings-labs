@@ -1,0 +1,16 @@
+{
+    "translation_catalog": "settings-sailfish_labs",
+    "entries": [
+        {
+            "path": "system_settings/labs/wayland-compositor",
+            "title": "Wayland Shell",
+            "translation_id": "settings_display-he-wayland-compositor",
+            "type": "page",
+            "icon": "image://theme/icon-m-display",
+            "order": 400,
+            "params": {
+                "source": "/usr/share/sailfish-settings-labs/wayland-compositor/main.qml"
+            }
+        }
+    ]
+}
