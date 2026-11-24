@@ -7,12 +7,14 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 //import Sailfish.Settings.Labs 1.0
+import com.jolla.settings.system 1.0
 import org.nemomobile.systemsettings 1.0
 
 Page {
     id: root
 
-    property ListModel lcSettings: ListModel{}
+    property LocaleSectionModel lcSettings: LocaleSectionModel{ }
+    /*
     property ListModel testingModel: ListModel{
         ListElement {
             section: 0
@@ -57,8 +59,15 @@ Page {
             value: ""
         }
     }
+    */
 
     // signal languageClicked(string language, string locale)
+
+    property alias languageModel: languageModel
+
+    LanguageModel {
+        id: languageModel
+    }
 
     SilicaFlickable {
         anchors.fill: parent
@@ -79,31 +88,38 @@ Page {
 
             Repeater {
                 width: parent.width
-                model: root.testingModel
-                //model: root.lcSettings
+                model: root.lcSettings
+                //model: root.testingModel
                 delegate: Column {
                     width: parent.width
                     //DetailItem {
                     ValueButton {
-                        label: model.section + " " + model.name
+                        label: model.index + "/" + model.section + " " + model.name
                         value: model.value
-                        //onClicked: changeLocaleSection(model.section)
+                        onClicked: changeLocaleSection(model.section)
                     }
                 }
             }
         }
     }
 
-    LanguageModel {
-        id: languageModel
-
-        Component.onCompleted: {
-            var sections = getAdditionalLocaleSections()
-            console.debug("Sections:" , JSON.stringify(sections, null, 2))
-            sections.forEach(function(e) { root.lcSettings.append(e) })
-        }
+    function changeLocaleSection(idx, section) {
+        var picker = pageStack.push(languagePicker ) //, { "languageModel": root.languageModel })
+        picker.languageClicked.connect(function(lang, newlocale) {
+            //root.testingModel.setProperty(idx, "value", newlocale )
+            //picker.navigateBack()
+            pageStack.pop()
+        })
     }
 
-    function changeLocaleSection(section) {
+    Component {
+        id: languagePicker
+
+        LanguagePickerPage {
+            id: languagePicker
+            //Component.onCompleted: {
+            //    languagePicker.languageModel.insert(0, { "name": "C", "localeCode": "C", "region": "", "regionCode": "default/none" })
+            //}
+        }
     }
 }
